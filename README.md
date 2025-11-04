@@ -1,12 +1,10 @@
 # Chunker
 
-**Convert Minecraft worlds between Java Edition and Bedrock Edition**
+**Minecraftの世界をJava EditionとBedrock Editionの間で変換する**
 
-Chunker is a Java application which allows you to convert Java and Bedrock Minecraft worlds. It provides a simple
-interface for converting worlds and allows you to upgrade and downgrade worlds between different versions of the
-game.
+Chunkerは、JavaとBedrock Minecraftの世界を変換できるJavaアプリケーションです。世界を変換するためのシンプルなインターフェースを提供し、ゲームの異なるバージョン間で世界をアップグレードおよびダウングレードすることができます。
 
-Supported Formats:
+サポートされているフォーマット:
 
 - Bedrock
     - 1.12.0
@@ -34,109 +32,104 @@ Supported Formats:
     - 1.20.0 - 1.20.6
     - 1.21.0 - 1.21.10
 
-**Microsoft Creator Docs:**
+**マイクロソフト クリエイター ドキュメント:**
 https://learn.microsoft.com/en-us/minecraft/creator/documents/chunkeroverview?view=minecraft-bedrock-stable
 
-App Usage
+アプリの使用
 --------
 
-You can find pre-built copies of Chunker in the [releases section](https://github.com/HiveGamesOSS/Chunker/releases).
-Otherwise, see the building section on how to build Chunker yourself.
+Chunkerのビルド済みコピーは[リリースセクション]（https://github.com/HiveGamesOSS/Chunker/releases）にあります。それ以外の場合は、自分でチャンカーを構築する方法については、構築セクションを参照してください。
 
-Download the appropriate version of the application depending on your operating system and then you will be able to run
-the electron based frontend for Chunker.
+オペレーティングシステムに応じて適切なバージョンのアプリケーションをダウンロードすると、Chunkerの電子ベースのフロントエンドを実行できるようになります。
 
-Chunker defaults to a maximum of 75% of available memory, you can customise this by specifying the amount when launching
-Chunker e.g. `Chunker.exe -Xmx8G` for 8 gigabytes.
+Chunkerのデフォルトは、使用可能なメモリの最大75%です。Chunkerを起動するときに量を指定することで、これをカスタマイズできます。`Chunker.exe -Xmx8G`は8ギガバイトです。
 
-Chunker forwards `-Xmx` and `-Xms` to the backing JVM, if you wish to supply other options use `--java-options="..."`.
+Chunkerは`-Xmx`と`-Xms`をバッキングJVMに転送します。他のオプションを提供したい場合は、`--java-options="..."を使用してください。`。
 
-CLI Usage
+CLIの使用
 --------
 
-**Requirements**
+**要件**
 
-- Java 17 or higher
+- Java 17以上
 
-You can find pre-built copies of Chunker in the [releases section](https://github.com/HiveGamesOSS/Chunker/releases).
-Otherwise, see the building section on how to build Chunker yourself.
+Chunkerのビルド済みコピーは[リリースセクション]（https://github.com/HiveGamesOSS/Chunker/releases）にあります。それ以外の場合は、自分でチャンカーを構築する方法については、構築セクションを参照してください。
 
-Chunker can be run as a command-line application or as a UI, to use Chunker as a command line application run it as so:
+Chunkerは、コマンドラインアプリケーションまたはUIとして実行できます。Chunkerをコマンドラインアプリケーションとして使用するには、次のように実行します。:
 
 `java -jar chunker-cli-VERSION.jar -i "my_world" -f BEDROCK_1_20_80 -o output`
 
-The following parameters are required:
+次のパラメータは必須です:
 
-- `-i` / `--inputDirectory` - the path relative to the application which should be used as the input directory.
-- `-o` / `--outputDirectory` - the path relative to the application which should be used as the output directory.
-- `-f` / `--outputFormat` - the output format to convert the world to in the form `EDITION_X_Y_Z`,
+- `-i` / `--inputDirectory` - 入力ディレクトリとして使用する必要があるアプリケーションに対するパス。
+- `-o` / `--outputDirectory` - 出力ディレクトリとして使用する必要があるアプリケーションに対するパス。
+- `-f` / `--outputFormat` - 世界を形式に変換する出力形式は: `EDITION_X_Y_Z`,
   e.g. `JAVA_1_20_5`, `JAVA_1_20`, `BEDROCK_1_19_30`.
 
-Additionally, the following parameters are supported:
+さらに、以下のパラメータがサポートされています:
 
-- `-m` / `--blockMappings` - a path to a json file or a json object containing block mappings.
-- `-s` / `--worldSettings` - a path to a json file or a json object containing world settings.
-- `-p` / `--pruning` - a path to a json file or a json object containing pruning settings.
-- `-c` / `--converterSettings` - a path to a json file or a json object containing converter settings.
-- `-d` / `--dimensionMappings` - a path to a json file or a json object containing dimension mappings.
-- `-k` / `--keepOriginalNBT` - indicates that NBT should be copied from the input to output where processed by Chunker,
-  this is only supported where the output format is the same as the input and for optimal results you will want to copy
-  the input world to the output folder prior to conversion.
+- `-m` / `--blockMappings` - ブロックマッピングを含むjsonファイルまたはjsonオブジェクトへのパス。
+- `-s` / `--worldSettings` - Jsonファイルまたはワールド設定を含むjsonオブジェクトへのパス。
+- `-p` / `--pruning` - Jsonファイルまたは剪定設定を含むjsonオブジェクトへのパス。
+- `-c` / `--converterSettings` - コンバーター設定を含むjsonファイルまたはjsonオブジェクトへのパス。
+- `-d` / `--dimensionMappings` - 次元マッピングを含むjsonファイルまたはjsonオブジェクトへのパス。
+- `-k` / `--keepOriginalNBT` - NBTは、Chunkerによって処理された入力から出力にコピーする必要があることを示します。
+  これは、出力形式が入力と同じで、最適な結果を得るには、変換前に入力世界を出力フォルダにコピーする必要があります。
 
-You can export settings for your world by using the web interface on `https://chunker.app` through the Advanced
-Settings -> Converter Settings tab, the CLI also supports preloading settings from the input directory.
+`https://chunker.app`のWebインターフェイスを使用して、[詳細設定]を介して、あなたの世界の設定をエクスポートできます。
 
-You can also get Chunker to list available formats by providing an incorrect input,
-e.g. `java -jar chunker-VERSION.jar -f ?`.
+設定->コンバーター設定タブ、CLIは入力ディレクトリからの設定のプリロードもサポートしています。
+
+間違った入力を提供することで、Chunkerに利用可能なフォーマットを一覧表示させることもできます。
+
+例: `java -jar chunker-VERSION.jar -f ?`.
 
 Building
 --------
 
-**Requirements**
+**要件**
 
 - Git
 - Java 17 or higher
 - Gradle (Optional)
 
-**Note:** Chunker is split into `app` and `cli`, the app provides an electron frontend for the application and the cli
-is a pure java application which can be used for conversion / integrating conversion.
+**メモ:** Chunkerは`app`と`cli`に分かれており、appはアプリケーションとcliに電子フロントエンドを提供します
+
+は、変換/統合変換に使用できる純粋なJavaアプリケーションです。
 
 **Steps**
 
-1. Clone this repository via `git clone git://github.com/HiveGamesOSS/Chunker.git`.
-2. Build the project via `./gradlew build`.
-3. Obtain the binary from `build/libs/` (either as a CLI jar, native CLI executable or with the electron frontend).
+1.`git clone git://github.com/HiveGamesOSS/Chunker.git` でこのリポジトリをクローンします。
 
-Chunker also uses its own fork of a Java LevelDB implementation, https://github.com/HiveGamesOSS/leveldb-mcpe-java/.
+2.`./gradlew build`でプロジェクトを構築します。
 
-Testing
+3.`build/libs/`からバイナリを取得します（CLI jar、ネイティブCLI実行可能ファイル、または電子フロントエンドとして）。
+
+Chunkerは、Java LevelDB実装の独自のフォーク、https://github.com/HiveGamesOSS/leveldb-mcpe-java/も使用しています。
+
+試練となる
 --------
 
-Chunker attempts to do automated testing where possible to validate data, an example of this is block identifiers are
-validated against the palette of the Bedrock and Java, this allows issues with faulty mappings to be identified in the
-build process. You can skip tests in the build process by appending `-x test` to the `./gradlew build` command.
+Chunkerは、データを検証するために可能な限り自動テストを試みます。この例として、ブロック識別子がBedrockとJavaのパレットに対して検証されます。これにより、ビルドプロセスで誤ったマッピングの問題を特定できます。`-x test` を `./gradlew build` コマンドに追加することで、ビルドプロセスのテストをスキップできます。
 
-Some tests have been excluded from the default test suite marked with the "LongRunning" tag, this is because they can
-take several minutes to fully complete.
+一部のテストは、「LongRunning」タグが付いたデフォルトのテストスイートから除外されています。これは、完全に完了するまでに数分かかる可能性があるためです。
 
 
-Currently unsupported features
+現在サポートされていない機能
 --------
-The following features do not convert (or have limited conversion) when using Chunker:
+Chunker を使用すると、次の機能が変換されません (または変換が制限されています):
 
-- Entities (excluding paintings / item frames).
-- Structure data (e.g. Villages / Strongholds).
+- エンティティ（絵画/アイテムフレームを除く）。
+- 構造データ（例：村/要塞）。
 
-License and Legal
+ライセンスと法律
 --------
 
-The project is MIT licensed you can find details in the [LICENSE](LICENSE).
+このプロジェクトはMITのライセンスを取得しており、詳細は[LICENSE]（LICENSE）で確認できます。
 
-This project is maintained by Hive Games. This project receives funding from Mojang Studios. Mojang Studios and it's
-parent company Microsoft assume no responsibility for the contents of this project.
+このプロジェクトはHive Gamesによって維持されています。このプロジェクトはMojang Studiosから資金援助を受けています。Mojang Studiosとその親会社であるMicrosoftは、このプロジェクトの内容について一切の責任を負いません。
 
-We're hiring!
+採用中です！
 --------
 
-Join Hive Games, the company that maintains Chunker, 'The Hive' Minecraft featured server, and more!
-[Check out our hiring page.](https://jobs.playhive.com/software-engineer-java-186860/)
+Chunker、「The Hive」Minecraftのフィーチャーサーバーなどを維持する会社であるHive Gamesに参加してください！[採用ページをチェックしてください。](https://jobs.playhive.com/software-engineer-java-186860/)
